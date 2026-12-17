@@ -5,10 +5,11 @@
 お手元の本に合わせて選んでください。旧版ではページが異なる場合があります。進み具合はブラウザ内に保存されます。書籍の本文・問題文・解説は含みません。
 
 - [シーケンス制御技能検定　復習表](https://sunnishi.github.io/plc-maintenance-study/sequence.html)　368ページ版　実技対策104題・学科5組
+- [シーケンス制御技能検定　停止と解除の追加演習](https://sunnishi.github.io/plc-maintenance-study/stop.html)　問8-5・問9-4の比較
 - [ラダー図 練習問題100　復習表](https://sunnishi.github.io/plc-maintenance-study/ladder.html)　260ページ版　全100問
 - [機械保全 学科　485問の復習](https://sunnishi.github.io/plc-maintenance-study/gakka.html)　書籍と使う採点表　真偽法415問・四肢択一70問
 - [電気系保全作業　復習表](https://sunnishi.github.io/plc-maintenance-study/denki.html)　278ページ版　実技対策86題・学科5組
 
-オフラインで使う場合は [配布ZIP](https://github.com/sunnishi/plc-maintenance-study/releases/download/v1.0.0/plc-study.zip) を展開し、index.html をブラウザで開いてください。
+オフラインで使う場合は [配布ZIP](https://github.com/sunnishi/plc-maintenance-study/releases/download/v1.1.0/plc-study.zip) を展開し、index.html をブラウザで開いてください。
 
 © 西城戸 亮
