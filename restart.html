@@ -1,0 +1,31 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>リセットすると動き出す？｜ラダー図 練習問題100</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.75 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;background:#edf2f5;color:#132e43;margin:0}main{width:min(100%,730px);margin:auto;padding:14px}section{background:white;border-top:4px solid #126e6c;padding:clamp(14px,3vw,28px);margin:14px 0}h1,h2{line-height:1.45;margin:.35em 0;font-size:clamp(21px,4.5vw,28px)}small,b{color:#106962}p{margin:.5em 0}button{padding:10px 12px;min-height:46px;font:inherit;color:#133c55;border:1px solid #9cb7bd;border-radius:5px;background:white;cursor:pointer;margin:4px 4px 4px 0}button[aria-pressed=true],#next{background:#075d5a;color:white}button:disabled{opacity:.5;cursor:default}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.pair div{border:1px solid #bbcccf;padding:11px 9px;border-radius:6px;font-size:.91rem}strong{display:block;font-variant-numeric:tabular-nums;font-size:1.16rem}section p.live{background:#f1f5f7;padding:12px;border-left:3px solid #7b9aaa}input{width:100%;accent-color:#076d66;height:34px}output{font-weight:700}i{display:inline-block;width:17px;height:17px;border-radius:50%;margin:0 7px 1px 0;background:var(--c);vertical-align:middle;border:1px solid #617381}footer{font-size:.88rem}ul{padding-left:1.35em}
+</style>
+<main><section><small>問11-3　問題 p.198 ／ 解答 pp.207–208</small><h1>リセットしたら、また動く？</h1>
+<p>コンベヤが異常で止まりました。原因を取り除き、起動を押したままリセットすると、出力Y0はどうなるでしょう。</p>
+<p>停止入力X1は正常です。「次の操作」を押すたびに1巡進みます。X0とX6は押したままの状態を保ちます。</p>
+<div class="pair" aria-live="polite"><div>起動のONで始動<strong id="a"></strong></div><div>新しい起動で始動<strong id="b"></strong></div></div>
+<div id="bits"></div><p class="live" id="why" aria-live="polite"></p><button id="next"></button><button id="clear">最初から</button>
+<details><summary>自分で入力を切り替える</summary><p>一度に複数選び、「1巡計算」でまとめて反映できます。</p><span id="buttons"></span><button id="go">1巡計算</button></details>
+<details><summary>解説を読む</summary><p>どちらの例も、異常記憶M10が入ると運転記憶M0を消します。差は起動条件です。左はX0がONなら、リセットでM10が消えた巡に再び始動します。右はX0がOFFからONに変わり、かつX6がOFFの巡に限って新規の起動を受け付けます。</p><p>本の問題図は、異常時にもM0が残る別の誤りを含みます。ここではM0を消すところまで直したあと、何が残るかを比べています。</p></details></section>
+<section><small>問12-4　問題 p.222 ／ 解答 pp.229–230</small><h2>赤から青へ戻る1巡を探す</h2><p>0.50秒に運転を開始します。青3秒、黄1秒、赤3秒。7.50秒の直前に、3灯とも消えてよいでしょうか。</p>
+<label for="tm">図の時刻　<output id="time"></output></label><input id="tm" type="range" min="740" max="755" step="1" value="747">
+<div class="pair"><div>タイマを順につなぐ<strong id="old"></strong></div><div>一つの現在値で分ける<strong id="fresh"></strong></div></div>
+<button id="prev">− 1巡</button><button id="plus">＋ 1巡</button><button id="jump">7.50秒へ</button>
+<p id="note" class="live" aria-live="polite"></p><p>右の回路は、T10を進める前に色を決めます。比較する値は青が0～29、黄が30～39、赤が40～69。70になった巡の最後に0に戻すので、次の巡は青です。</p></section>
+<footer>学習用の計算例です。1巡を10 msとし、図の時刻は巡の開始時刻です。実機や安全回路の設計には使えません。<p><a href="ladder.html">100問の復習表へ戻る</a>　<a href="index.html">教材一覧</a></p></footer></main>
+<script>
+const $=id=>document.getElementById(id),seq=[[1,0,0,"起動を押す","どちらも運転を始めました。"],[1,1,0,"異常を発生させる","異常で両方とも停止。運転の記憶も消えました。"],[1,0,0,"原因を取り除く","原因が消えても異常の記憶が残っています。次にリセットします。"],[1,0,1,"リセットを押す","左だけ再始動しました。右では起動の押し直しが必要です。"],[1,0,0,"リセットを離す","X0がONのままなので、右には新しい起動がありません。"],[0,0,0,"起動を離す","左は自己保持しています。次に起動を押してみます。"],[1,0,0,"起動を押し直す","新しい立ち上がりで右も始動しました。"]];
+let x,last,fault,u,v,k;
+const keys=["X0 起動","X5 異常","X6 リセット"];
+function paint(msg){$('bits').textContent=keys.map((s,i)=>s.split(' ')[0]+' '+x[i]).join('　')+'　M10 '+Number(fault);$('why').textContent=msg;['a','b'].forEach((id,i)=>{$(id).textContent=[u,v][i]?'Y0 ON・運転':'Y0 OFF・停止';$(id).style.color=[u,v][i]?'#a23b13':'#146158'});$('next').disabled=k>=seq.length;$('next').textContent=k<seq.length?'次の操作　'+seq[k][3]:'操作終了';toggle()}
+function toggle(){keys.forEach((s,i)=>{$('key'+i).setAttribute('aria-pressed',!!x[i]);$('key'+i).textContent=s+(x[i]?' ON':' OFF')})}
+function scan(msg){let [start,err,reset]=x;fault=err||(fault&&!reset);u=!fault&&(u||start);v=!fault&&(v||(start&&!last&&!reset));last=start;paint(msg|| (u!==v?'起動条件の差で結果が分かれています。':'この巡では両方の出力が一致しています。'))}
+keys.forEach((s,i)=>{let t=document.createElement('button');t.id='key'+i;t.onclick=()=>{x[i]=1-x[i];toggle();$('next').disabled=true;$('why').textContent='入力を変更しました。「1巡計算」で反映します。'};$('buttons').append(t)});
+$('clear').onclick=()=>{x=[0,0,0];last=fault=u=v=k=0;paint('最初はどちらも停止しています。')};$('clear').click();
+$('next').onclick=()=>{let a=seq[k++];x=a.slice(0,3);scan(a[4])};$('go').onclick=()=>{k=seq.length;scan()};
+const waves=[[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [0, 3], [1, 3], [1, 3], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1]];
+function render(n){n=Math.max(740,Math.min(755,n));$('tm').value=n;$('time').textContent=(n/100).toFixed(2)+' 秒';['old','fresh'].forEach((id,j)=>{let z=waves[n-740][j];$(id).innerHTML='<i style="--c:'+['#dbe4e9','#1876b7','#e6b935','#c03b29'][z]+'"></i>'+['全消灯','青','黄','赤'][z]});$('note').textContent=n===747?'左はこの1巡だけ全消灯です。右はまだ赤です。':n<747?'両方とも赤です。7.47秒まで進めましょう。':n<750?'左はすでに青です。右は7.50秒まで赤を保ちます。':'どちらも青です。切替後だけを見ても、途中の全消灯には気づけません。'}
+$('tm').oninput=e=>render(+e.target.value);$('prev').onclick=()=>render(+$('tm').value-1);$('plus').onclick=()=>render(+$('tm').value+1);$('jump').onclick=()=>render(750);render(747)
+</script></html>
