@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>電気系保全作業｜操作を変えて確かめる8問</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#eff5f4;color:#112f40;font:17px/1.65 system-ui,sans-serif}main{max-width:680px;margin:auto;padding:20px 14px}a{color:#005e63;text-underline-offset:4px}nav{display:flex;justify-content:space-between;font-size:15px}h1{font-size:1.48rem;line-height:1.4;margin:22px 0 6px}h2{font-size:1.23rem;margin:8px 0}p{margin:8px 0 14px}article{background:white;border-radius:12px;border:1px solid #ccdcdb;padding:18px}small,footer{font-size:14px;color:#426071}progress{width:100%;accent-color:#00736a}button{font:inherit;font-weight:600;background:white;color:#064d52;text-align:left;border:1px solid #669596;border-radius:8px;padding:11px 15px;display:block;width:100%;margin:9px 0;cursor:pointer}button:disabled{opacity:1;color:#677}button.yes,#next{background:#00675f;color:white;border-color:#00675f}button.no{color:#8f3918;background:#fff1e5;border-color:#bf572d}#next{text-align:center}#why{border-left:4px solid #d69244;padding:4px 12px}footer{margin:18px 0}[hidden]{display:none!important}button:focus-visible{outline:3px solid #ca7014;outline-offset:2px}</style>
+<main><nav><a href="index.html">教材一覧</a><a href="denki.html">電気系の復習表へ</a></nav><h1>操作を変えて確かめる8問</h1><p>まず結果を予想してから、選択肢を押してください。間違えた問題だけ、最後に解き直せます。</p>
+<article><small id="count"></small><progress max="8" value="0"></progress><h2 tabindex="-1"></h2><p id="spec"></p><div id="answers"></div><p id="why" role="status" hidden></p><button id="next" hidden>次の問題へ</button></article><footer>西城戸 亮 ／ 機械保全技能検定 電気系保全作業 実技の練習問題<br>各問は独立した机上演習です。ボタンは一つずつ間隔を空けて押し、次の操作の前に離します。時間は教材内の計算例です。実機の動作時間や試験の出題を保証するものではありません。</footer></main>
+<script>
+const q=[
+['短押しの後に長押し','消灯から開始。黄を短く押して離すと白、2秒以上押すと黄が点灯します。点いたランプを消すのは緑だけです。黄を0.4秒押して離し、次に2.5秒押して離すと？',['黄だけ','白と黄','白だけ'],1,'短押しで点いた白はそのままです。後から黄も点きます。長押しによって白を消す条件はありません。','問7-4'],
+['途中で緑を挟む','前問と同じく、短押しで白、長押しで黄が点灯し、緑で両方を消します。黄を短押しし、緑を押して離し、黄を長押しして離すと？',['黄だけ','白と黄','白だけ'],0,'緑で前の白が消えます。長押しを覚えているので、離しても白は点きません。','問7-4'],
+['飛ばした色があるとき','黒→黄→緑で点灯。黄より先に緑を押すと、黒からやり直しです。消灯状態から黒→緑→黄→緑と押した結果は？',['点灯','緑を押している間だけ点灯','消灯のまま'],2,'最初の緑で黒の記憶が消えます。もう一度、黒から始めないと黄へは進めません。','問7-3'],
+['黒を押し直すと？','黒で約3秒の受付を開始。受付中の黒は無視し、その間に黄が入ると点灯します。0秒と2秒に黒、3.5秒に黄を押すと？',['点灯','消灯のまま'],1,'受付の起点は最初の黒です。2秒で黒を押し直しても、締め切りは5秒に延びません。','問7-5'],
+['消灯と受付終了','黒で約3秒間、黄による点灯を受け付けます。緑はランプだけを消します。0秒に黒、0.5秒に黄、1秒に緑、2秒に黄。最後は？',['点灯','消灯'],0,'緑で最初の点灯は消えても、まだ受付中です。2秒にもう一度黄を押せば点灯します。','問7-5'],
+['設定回数と完了時刻','白は0.5秒光り、次の点灯まで0.5秒消えます。最後に白が消えた瞬間に緑が点灯します。0秒から白が2回光ると、いつ緑になりますか。',['約1秒','約2秒','約1.5秒'],2,'白の点灯は0〜0.5秒と1〜1.5秒です。2回目の後に消灯時間をもう一度足す必要はありません。','問10-7'],
+['リレーの接点を読む','本問では導通を0、非導通を∞と表します。良品のリレーのコイルが無励磁のとき、共通端子cからb接点、a接点の順に読むと？',['∞、0','0、∞','0、0'],1,'無励磁で閉じているのはb接点です。励磁後には、bが開いてaが閉じます。','問8-1'],
+['1回目だけ合う理由','目標回数と完了回数を比べます。前回は4回。リセットで目標だけ0に戻し、次の目標を2にしたら、始動直後に完了扱いになりました。最初に確かめる値は？',['ランプの色','黒を押した時刻','リセット直後の完了回数'],2,'完了回数に4が残っていれば、運転開始直後に「完了回数が目標以上」が成立します。二つの値をリセット直後に記録して比べます。','問10-7']];
+const el=s=>document.querySelector(s),write=(s,t)=>el(s).textContent=t,all=q.map((_,i)=>i);let list=all,i=0,bad=[];
+function show(){let done=i===list.length;el('progress').max=list.length;el('progress').value=i;el('#why').hidden=true;el('#answers').replaceChildren();el('#next').hidden=true;
+if(done){write('#count','今回の結果');write('h2',(i-bad.length)+' / '+i+' 問正解');write('#spec',bad.length?'復習する問題　'+[...new Set(bad.map(j=>q[j][5]))].join('、'):'全問正解です。今度は操作を一つ変え、理由も説明してみましょう。');if(bad.length)add('間違えた問題だけ解く',()=>start([...bad]));add('全8問を解き直す',()=>start(all));return}
+let [title,s,choices,answer,why,ref]=q[list[i]];write('#count',(i+1)+' / '+list.length+'　'+ref+' の応用');write('h2',title);write('#spec',s);
+choices.forEach((c,j)=>add(c,()=>{if(j!==answer)bad.push(list[i]);[...el('#answers').children].forEach((b,z)=>{b.disabled=true;if(z===answer){b.className='yes';b.textContent='正解　'+b.textContent}else if(z===j){b.className='no';b.textContent='選択　'+b.textContent}});el('#why').hidden=false;write('#why',(j===answer?'正解です。':'もう一度確認しましょう。')+why);el('progress').value=i+1;write('#next',i===list.length-1?'結果を見る':'次の問題へ');el('#next').hidden=false;el('#next').focus({preventScroll:true})}))}
+function add(s,fn){let b=document.createElement('button');b.textContent=s;b.onclick=fn;el('#answers').append(b)}
+function start(a){list=a;i=0;bad=[];show();el('h2').focus()}
+el('#next').onclick=()=>{i++;show();el('h2').focus()};show()
+</script></html>

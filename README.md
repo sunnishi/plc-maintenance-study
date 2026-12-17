@@ -11,6 +11,8 @@
 - [機械保全 学科　485問の復習](https://sunnishi.github.io/plc-maintenance-study/gakka.html)　書籍と使う採点表　真偽法415問・四肢択一70問
 - [電気系保全作業　復習表](https://sunnishi.github.io/plc-maintenance-study/denki.html)　278ページ版　実技対策86題・学科5組
 
-オフラインで使う場合は [配布ZIP](https://github.com/sunnishi/plc-maintenance-study/releases/download/v1.2.0/plc-study.zip) を展開し、index.html をブラウザで開いてください。
+- [電気系保全作業　追加8問](https://sunnishi.github.io/plc-maintenance-study/scan.html)　押す順番と時間、接点の確認。誤答のみの再挑戦に対応。
+
+オフラインで使う場合は [配布ZIP](https://github.com/sunnishi/plc-maintenance-study/releases/download/v1.3.0/plc-study.zip) を展開し、index.html をブラウザで開いてください。
 
 © 西城戸 亮
