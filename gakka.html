@@ -4,7 +4,7 @@
 *{box-sizing:border-box}body{font:16px/1.6 system-ui,sans-serif;color:#102d45;background:#eff4f6;margin:auto;padding:14px;max-width:760px}a{color:#006761}h1{font-size:1.36em;margin:12px 0 4px}p{margin:6px 0}header{margin-bottom:10px}
 button,input,select{border:1px solid #80959f;color:inherit;background:white;border-radius:8px;min-height:44px;font:inherit;padding:4px 9px;max-width:100%;cursor:pointer}button{min-width:44px}button[aria-pressed=true],#grade{background:#00645f;color:white;border-color:#00645f}
 nav,#filters,.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}nav button{flex:auto;padding:4px;font-size:15px}#find{width:100%}#filters,section{background:white;border-radius:10px;padding:12px;margin:10px 0}#filters>*{flex:auto}small,footer{font-size:.87rem;color:#465e70}
-section{border-left:4px solid #aec2cf}section.good{border-color:#008377}section.bad{border-color:#ae3514}.good b{color:#00645f}.bad b,#warn{color:#a02e0f}b{margin-left:8px}section .row{margin-top:8px}#total{position:sticky;top:0;color:white;background:#102d45;border-radius:8px;padding:9px;font-size:.94em}#actions{margin:8px auto}footer{margin:18px 0}[hidden]{display:none!important}
+section{border-left:4px solid #aec2cf}section.good{border-color:#008377}section.bad{border-color:#ae3514}.good b{color:#00645f}.bad b,#warn{color:#a02e0f}b{margin-left:8px}section .row{margin-top:8px}#total{position:sticky;top:0;color:white;background:#102d45;border-radius:8px;padding:9px;font-size:clamp(12px,3.6vw,16px)}#actions{margin:8px auto}footer{margin:18px 0}[hidden]{display:none!important}
 </style>
 <header><a href="index.html">‹ 教材一覧</a><h1>学科 共通科目 ｜ 採点表</h1>
 <p>『機械保全技能検定 学科 共通科目 一問一答』の問題番号に合わせて、答えを選びます。問題文と解説は本でご覧ください。</p></header>
@@ -27,7 +27,7 @@ for(let e of document.querySelectorAll('nav button'))e.setAttribute('aria-presse
 $('help').textContent=m?['','1・2級形式　50問（11-001〜050）','3級形式　30問（11-051〜080）'][m]+'。共通科目のみ。個別練習とは別に保存します。'+(hide?'最後に先頭へ戻り「採点する」を押してください。':'正答数は本試験の合否を示しません。'):'一問ずつ正誤を確認。迷った問題には印を付けて、後から解き直せます。'
 $('filters').hidden=$('more').hidden=!!m;$('actions').hidden=!m;$('grade').hidden=!hide;$('wrong').hidden=!!hide;$('wrong').textContent=only?'全問に戻る':'誤答・未回答・迷った問題'
 let view=m?items.filter(r=>!only||!ok(r)||flag(r)):items.filter(r=>r.id.startsWith($('chapter').value)&&r.id.includes($('find').value.normalize('NFKC').trim())&&({'':true,'要復習':ans(r)&&!ok(r),'迷った':flag(r),'未回答':!ans(r),'正解':ok(r)})[$('filter').value])
-$('total').textContent='未回答 '+left+' / '+items.length+(hide?'　採点前':'　正解 '+score+'　誤答 '+(items.length-left-score)+'　抽出 '+view.length)
+$('total').textContent='未回答 '+left+'/'+items.length+(hide?'　採点前':'　正解 '+score+'　誤答 '+(items.length-left-score)+'　抽出 '+view.length)
 $('more').hidden=m||limit>=view.length
 $('list').innerHTML=view.slice(0,m?80:limit).map(r=>{
 let k=r.id,val=ans(r),seen=!hide&&(val||m),locked=m&&u.done
