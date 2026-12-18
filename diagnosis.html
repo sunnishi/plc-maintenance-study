@@ -1,0 +1,54 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>設備の故障診断 ｜ 記録で考える追加演習</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.65 system-ui,sans-serif;background:#edf2f5;color:#102d45;margin:0 auto;padding:16px;max-width:710px}a{color:#00645e}h1{font-size:clamp(1.16rem,5.2vw,1.5rem);margin:12px 0}h2{font-size:1.16rem;margin:8px 0}p{margin:.6em 0}section,article{background:white;padding:16px;border-radius:12px;margin:14px 0}section{border-top:5px solid #b23722}small{color:#456072}button,select,input{background:white;color:#123149;border-radius:7px;min-height:44px;font:inherit;cursor:pointer;padding:7px 10px;border:1px solid #7e949e;max-width:100%}button[aria-pressed=true],.primary{background:#00635e;color:white}nav,.flex{display:flex;gap:6px;flex-wrap:wrap}nav button{flex:auto;font-weight:bold}#options button{display:block;width:100%;margin:7px 0;text-align:left}#options button:disabled{opacity:1;cursor:default;border-color:#beccd0}#options .selected{border:2px solid #a4321c;background:#fff3e9}#options .correct{border:2px solid #00645e;background:#def4ef}#result{background:#edf5f7;border-left:4px solid #00665d;padding:10px;margin:12px 0}#result:empty{display:none}#trace{background:#102d45;padding:12px;color:white;border-radius:6px;white-space:pre-line;font-variant-numeric:tabular-nums}.meter{height:6px;background:#ccdbe0;margin:12px 0}.meter div{background:#00756c;height:100%}input{flex:1;min-width:120px}article{border-left:4px solid #8aadb5}article p{margin:4px 0}#warn{color:#a03415}footer{margin:16px 0}button:focus-visible{outline:3px solid orange}
+</style>
+<a href="index.html">‹ 教材一覧</a><h1>ラダー図で追う 設備の故障診断</h1>
+<p>架空の設備の保存記録を読みます。実際の操作や測定は行いません。</p>
+<nav><button id="quiz" aria-pressed="true">追加演習 9問</button><button id="sheet" aria-pressed="false">復習表 45事例</button></nav>
+<div id="warn" role="alert"></div>
+<section id="game"><small id="pos"></small><div class="meter"><div id="bar"></div></div><h2 id="title"></h2><p id="trace"></p><p id="ask"></p><div id="options"></div><div id="result" role="status"></div><div class="flex"><button id="prev">前へ</button><button id="next" class="primary">次へ</button><button id="retry">誤答だけ再挑戦</button><button id="all">全問に戻る</button></div></section>
+<div id="review" hidden><p>解答を読んだ後に、説明できた項目を選びます。各項目1点。ページは改訂紙版（182ページ）に対応。電子版・旧版は事例番号で探せます。</p>
+<div class="flex"><input aria-label="番号で検索" id="find" type="search" placeholder="例 5-8"><select id="filter" aria-label="点数で絞り込む"><option value="all">すべて</option><option value="first">未着手</option><option value="retry">復習する</option><option value="pass">3点</option></select></div><p id="count"></p><main id="list"></main></div>
+<footer><small>記録はこのブラウザ内に保存されます。端末間の同期はありません。追加演習は書籍とは別の問題です。<br>© 西城戸 亮</small></footer>
+<script>
+const R=[["4-1", 42, 52, "6-1"], ["4-2", 44, 53, "4-3"], ["4-3", 45, 55, "4-2"], ["4-4", 46, 56, "4-3"], ["4-5", 47, 57, "8-4"], ["4-6", 48, 59, "10-5"], ["4-7", 49, 61, "10-4"], ["4-8", 51, 62, "9-3"], ["5-1", 66, 72, "5-2"], ["5-2", 67, 73, "5-1"], ["5-3", 67, 74, "5-8"], ["5-4", 68, 76, "5-3"], ["5-5", 69, 77, "11-1"], ["5-6", 70, 78, "11-1"], ["5-7", 71, 80, "9-5"], ["5-8", 72, 81, "5-3"], ["6-1", 87, 93, "6-2"], ["6-2", 88, 94, "6-1"], ["6-3", 89, 95, "4-1"], ["6-4", 90, 96, "8-3"], ["6-5", 92, 97, "10-4"], ["7-1", 100, 103, "7-2"], ["7-2", 100, 104, "11-3"], ["7-3", 101, 105, "10-2"], ["7-4", 102, 106, "5-4"], ["7-5", 102, 107, "9-1"], ["8-1", 113, 118, "6-4"], ["8-2", 114, 119, "6-1"], ["8-3", 115, 120, "6-4"], ["8-4", 115, 120, "4-5"], ["8-5", 116, 122, "7-1"], ["9-1", 125, 129, "7-5"], ["9-2", 126, 130, "7-3"], ["9-3", 127, 131, "4-8"], ["9-4", 128, 132, "5-1"], ["9-5", 128, 133, "5-7"], ["10-1", 136, 142, "4-6"], ["10-2", 137, 143, "7-3"], ["10-3", 138, 145, "7-2"], ["10-4", 139, 145, "4-7"], ["10-5", 141, 146, "4-6"], ["11-1", 150, 154, "5-5"], ["11-2", 151, 156, "8-4"], ["11-3", 153, 157, "7-2"], ["11-4", 153, 158, "4-4"]],Q=[
+['01　負荷にかかる電圧','同じ瞬間、電源0 Vを基準にした値\n端子A　22.0 V\n端子B　8.0 V','Aを＋としたときの両端電圧は？',['22 V','14 V','30 V'],1,'22 − 8 ＝ 14 V。端子Bを0 Vとみなすと、8 Vの差を見落とします。','11-3'],
+['02　共通線の範囲','入力PとQは同じ戻り線、Rは別の戻り線。\n同じ時刻にPとQだけがOFF。','最初に照合したい記録は？',['PとQの共通区間の電位','Rの交換日','Pだけの型番'],0,'同時に消えた二点が共有し、残ったRが共有しない区間を先に見ます。ここではまだ断線と断定できません。','10-5'],
+['03　点灯と動作','表示灯は9 V以上で点灯。弁は20 V以上で動作開始。\n初めはOFF。両端電圧は0 Vから17 Vへ。','この単純なモデルで予想する状態は？',['消灯して動く','点灯して動く','点灯して動かない'],2,'点灯条件だけを満たします。直前から動作中だった場合は、さらに保持条件を確認します。','5-8'],
+['04　期限の数え方','工程が4秒続くと異常。端に着いてから0.6秒間も同じ工程。\n端への到着は開始から3.7秒後。','異常のほうが先になる？',['はい','いいえ','同時になる'],0,'工程終了の予定は4.3秒後。端に着いてもこの工程の監視は続きます。','7-3'],
+['05　記録の間隔','記録時刻は0、50、100、150 ms。\n信号は70 msから90 msの直前までOFF。ほかはON。','OFFは何点残る？',['2点','1点','0点'],2,'50 msと100 msの間で切れて戻っています。保存記録がすべてONでも、連続していたとは限りません。','4-7'],
+['06　上がった回数','投入信号を順に読むと 0 → 1 → 1 → 0 → 1。\n0から1になるたび加算し、初期値は7。','最後のカウントは？',['8','9','10'],1,'立ち上がりは2回。ONが続いた区間での重複加算はありません。実際の個数は別の記録で照合します。','4-8'],
+['07　遅れた区間','搬送・前進・戻りの時間（秒）\n正常　2.0 ／ 0.8 ／ 1.0\n今回　2.0 ／ 0.8 ／ 1.7','増えた時間はどの区間？',['戻りが0.7秒','前進が0.7秒','搬送が1.7秒'],0,'前の2区間は同じです。戻りだけが延びたことは言えますが、弁と機械のどちらかは未確定です。','9-1'],
+['08　異常の順番','10時00分00秒　異常A＝0　異常B＝0\n10時00分01秒　異常A＝1　異常B＝1','この2行から言えることは？',['Aが先','まったく同時','順序は決まらない'],2,'同じ記録間隔で変化したことまでです。時刻の精度と、異常を保持する条件を照合します。','10-5'],
+['09　引き継ぎ','到着予定は開始から5秒以内。入力は0のまま。\n現物の位置記録はありません。','次の担当者に伝えるメモは？',['センサ断線と確定','期限まで入力なし。実位置は未確認','搬送速度が低いと確定'],1,'未到着と、着いても検出できない場合が残ります。位置と入力を同じ時間軸で照合します。','4-2']
+]
+const $=s=>document.getElementById(s),key='ladder-diagnosis-1',warn=()=>$('warn').textContent='端末に保存できません。開いている間だけ利用できます。'
+let data={};try{data=JSON.parse(localStorage.getItem(key))||{}}catch{warn()}
+let answers=data.answers||{},mark=data.mark||{},ids=Q.map((q,i)=>i),idx=0
+function save(){try{localStorage.setItem(key,JSON.stringify({answers,mark}))}catch{warn()}}
+function wrong(){return Q.map((q,i)=>i).filter(i=>answers[i]!=null&&answers[i]!==Q[i][4])}
+function draw(){
+let i=ids[idx],[t,v,q,opts,a,h,k]=Q[i],x=answers[i],graded=x!=null
+$('pos').textContent=(idx+1)+' / '+ids.length+'　全9問の正解 '+Q.filter((z,n)=>answers[n]===z[4]).length+'　誤答 '+wrong().length
+$('bar').style.width=(idx+1)*100/ids.length+'%';$('title').textContent=t;$('trace').textContent=v;$('ask').textContent=q
+$('options').replaceChildren(...opts.map((label,n)=>{let b=document.createElement('button');b.textContent=label;b.disabled=graded
+if(graded)b.className=n===a?'correct':n===x?'selected':''
+b.onclick=()=>{answers[i]=n;save();draw()};return b}))
+$('result').textContent=graded?((a===x?'正解。':'正答は「'+opts[a]+'」。')+h+'　関連事例 '+k):''
+$('prev').disabled=idx===0;$('next').textContent=idx===ids.length-1?'先頭へ':'次へ';$('retry').disabled=!wrong().length;$('all').hidden=ids.length===9
+}
+$('next').onclick=()=>{idx=(idx+1)%ids.length;draw()};$('prev').onclick=()=>{idx--;draw()}
+$('retry').onclick=()=>{ids=wrong();for(let i of ids)delete answers[i];idx=0;save();draw()}
+$('all').onclick=()=>{ids=Q.map((q,i)=>i);idx=0;draw()}
+let reset=document.createElement('button');reset.textContent='演習を最初から';reset.onclick=()=>{if(confirm('追加演習の回答を消しますか？ 復習表は残ります。')){answers={};save();$('all').click()}};$('all').after(reset)
+function show(){
+let mode=$('filter').value,needle=$('find').value.normalize('NFKC').trim(),sum=R.filter(([k])=>mark[k]===7).length
+let rows=R.filter(([k])=>k.includes(needle)&&(mode==='all'||(mode==='first'?mark[k]==null:mode==='pass'?mark[k]===7:mark[k]!=null&&mark[k]!==7)))
+$('count').textContent='3点達成 '+sum+' / 45　表示 '+rows.length+'件'
+$('list').innerHTML=rows.map(([k,q,a,ref])=>{let v=mark[k]||0;return '<article><b>事例 '+k+'　'+(mark[k]==null?'未着手':[1,2,4].filter(n=>n&v).length+' / 3点')+'</b><p>問題 p.'+q+' ｜ 解答 p.'+a+'<br>比較する事例 '+ref+'</p><div class="flex">'+['事実','除外の根拠','次の照合'].map((t,i)=>'<button data-id="'+k+'" data-v="'+(1<<i)+'" aria-pressed="'+!!(v&(1<<i))+'">'+t+'</button>').join('')+'<button data-id="'+k+'" data-v="0">0点</button></div></article>'}).join('')||'該当する事例はありません。'
+}
+$('list').onclick=e=>{let {id,v}=e.target.dataset;if(!id)return;mark[id]=+v?(mark[id]||0)^v:0;save();show()}
+for(let n of ['find','filter'])$(n).oninput=show
+function change(on){$('quiz').setAttribute('aria-pressed',!on);$('sheet').setAttribute('aria-pressed',on);$('review').hidden=!on;$('game').hidden=on;show()}
+$('sheet').onclick=()=>change(true);$('quiz').onclick=()=>change(false);draw()
+</script></html>
