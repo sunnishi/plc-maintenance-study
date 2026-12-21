@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>訂正と補足｜シーケンス制御技能検定 実技と学科の練習問題｜西城戸 亮</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:light;scroll-padding-top:1em}body{margin:0;background:#e9f0f1;color:#112e40;font:16px/1.85 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:#005c5b;text-underline-offset:.25em}header,main,footer,nav{max-width:820px;margin:auto}
+header{padding:clamp(21px,5vw,48px);background:#112e40;color:white;border-top:5px solid #48c5b0}
+header a{color:#a0ece0}header small{display:block;color:#b9dae4}h1{font-size:clamp(27px,6vw,40px);margin:.45em 0 .05em}h2,h3,h1{line-height:1.5;letter-spacing:.01em}
+header p{margin:.35em 0}main{background:white}section,nav,footer{padding:clamp(20px,5vw,42px)}
+nav{background:#f3f8f9}section+section{border-top:1px solid #b9ccd0}h2{margin:.1em 0 .55em;font-size:clamp(20px,3.2vw,25px)}h3{font-size:1.06rem;margin:1.55em 0 .38em}p{margin:.6em 0 1em}p:last-child{margin-bottom:.2em}
+small,.minor{font-size:.89rem;color:#405d68}.k{display:block;color:#006b63;font-weight:bold;font-size:.91rem;letter-spacing:.045em;margin-bottom:.4em}
+.row{display:flex;gap:.55em 1.3em;flex-wrap:wrap;margin-top:1em}
+.cta{display:inline-block;text-align:center;background:#00675f;color:white;font-weight:600;border-radius:6px;text-decoration:none;padding:.72em 1.2em;min-height:46px}
+.action{margin-top:.95em;display:flex;flex-wrap:wrap;align-items:center;gap:.65em 1.2em}
+.key{border-left:4px solid #008473;background:#ebf7f3;padding:.8em 1em;margin:1.15em 0}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:.9em 0 1em;width:100%;text-align:left;line-height:1.6}
+th,td{border-bottom:1px solid #cadae0;padding:.6em .46em}thead{background:#eaf1f4}th{font-weight:600}.correct{background:#e6f6f1;color:#00514b}
+#experiment{padding:1em;background:#f2f6f7;border-radius:6px}#experiment h3{margin:0}
+fieldset{display:flex;flex-wrap:wrap;min-width:0;gap:.4em;padding:0;border:0;margin:.7em 0}
+legend{padding:0;font-weight:600;font-size:.94rem}button{font:inherit;border:1px solid #7b9fa8;border-radius:5px;color:#163545;background:white;padding:.42em .72em;flex:1;min-height:45px;cursor:pointer}
+button[aria-pressed=true]{background:#00665f;color:white;font-weight:bold;border-color:#00665f;box-shadow:inset 0 -4px 0 #efbe60}
+#result{font-size:1.05rem;padding:.75em 1em;background:white;border-left:4px solid #098576}
+#result strong{display:block;font-size:1.28em;color:#015951}#result p{margin:.42em 0}
+dl{margin:1em 0 0}dt{font-weight:650;color:#00645e}dd{margin:.22em 0 1em}dt+dd:last-child{margin-bottom:0}
+footer{font-size:.93rem}a:focus-visible,button:focus-visible{outline:3px solid #bf5c20;outline-offset:3px}
+@media(max-width:520px){table{font-size:.91rem}th,td{padding:.67em .22em}#experiment{padding:.78em}nav{font-size:.94rem}.cta{width:100%}h2{font-size:1.18rem}}
+@media(max-width:360px){table{font-size:.83rem}header,section,nav,footer{padding:16px}}
+@media print{body{background:white;font-size:11pt}header,header small{color:#112e40;background:white}nav,#experiment,.cta,header a,footer a{display:none}header,section,footer{padding:9pt 0}table,.key,dd{break-inside:avoid}h2,h3,dt{break-after:avoid}}
+</style></head>
+<body>
+<header>
+<a href="sequence.html">← 検定の復習表に戻る</a>
+<h1>訂正と補足</h1>
+<p>シーケンス制御技能検定<br>実技と学科の練習問題</p>
+<small>西城戸 亮　／　2026年12月22日</small>
+</header>
+<nav aria-label="訂正項目">
+紙版は368ページ版のページ番号、Kindle版は問番号でご確認ください。すでに訂正された箇所は読み替える必要がありません。
+<div class="action"><a class="cta" href="sequence-errata.pdf">訂正表を開く（A4・1枚）</a><a href="#work">追加演習と解答</a></div>
+<div class="row"><a href="#number">問9-2の計算</a><a href="#timer">問11-10の時刻</a><a href="#order">同時操作</a><a href="#io">使用する信号</a></div>
+</nav>
+<main>
+<section id="number"><span class="k">問9-2　／　pp.228、250・図9-10</span>
+<h2>番号5は、足し算に含めます</h2>
+<p>「読み解き例」に、加算と乗算の条件が逆になっている箇所がありました。お詫びして訂正します。問題の仕様と解答回路に従い、次のように読み替えてください。</p>
+<p class="key"><strong>パレット番号が5以上なら加算、5未満なら乗算。</strong><br>デジタルスイッチ（DSW）が7なら、番号5の計算結果は 5＋7＝12 です。</p>
+<table aria-label="正しい条件とよくある二つの誤り"><thead><tr><th>条件</th><th>加算</th><th>乗算</th><th>番号5</th></tr></thead><tbody>
+<tr class="correct"><th>正しい式</th><td>5以上</td><td>5未満</td><td>12</td></tr>
+<tr><th>誤例1</th><td>5超</td><td>5以下</td><td>35</td></tr>
+<tr><th>誤例2</th><td>5超</td><td>5未満</td><td>前回値</td></tr>
+</tbody></table>
+<p>誤例1では番号5で乗算します。誤例2では番号5がどちらの条件にも入らず、計算前のデータレジスタD3の値が残ります。番号4と6だけ試すと、この間違いは見つかりません。</p>
+<div id="experiment" hidden>
+<h3>前回値を変えると、どの結果が変わる？</h3>
+<p class="minor">DSWを7に固定し、番号と計算前のD3を選びます。</p>
+<fieldset id="pallet"><legend>パレット番号</legend><button type="button" aria-pressed="false">4</button><button type="button" aria-pressed="true">5</button><button type="button" aria-pressed="false">6</button></fieldset>
+<fieldset id="prev"><legend>計算前のD3</legend><button type="button" aria-pressed="true">18</button><button type="button" aria-pressed="false">24</button></fieldset>
+<div id="result" aria-live="polite" aria-atomic="true"><strong id="calc"></strong><p id="diff"></p><p id="lesson"></p></div>
+</div>
+<p class="minor">問7-3は別の仕様です。番号3以下で加算、4以上で乗算します。問9-2と混同しないようご注意ください。</p>
+</section>
+<section id="timer"><span class="k">問11-10　／　pp.300、308・図11-18</span><h2>タイマの切替時刻は入力の変化から数えます</h2>
+<p>入力が切り替わった瞬間を経過0秒とします。旧図の作図計算では、次の4か所が0.01秒ずつ早くなっていました。設定時間は2秒です。</p>
+<table aria-label="タイマが切り替わる正しい時刻"><thead><tr><th>出力の変化</th><th>1回目</th><th>2回目</th></tr></thead><tbody><tr><th>TONがON</th><td>3.00秒</td><td>9.50秒</td></tr><tr><th>TOFがOFF</th><td>7.00秒</td><td>12.00秒</td></tr></tbody></table>
+</section>
+<section id="order"><span class="k">第5・8・9章　／　解答回路の補足</span><h2>二つの操作が重なったとき</h2>
+<dl>
+<dt>問5-3・5-4</dt><dd>問5-3は、手動へ切り替えると起動不可を示すPL2を消します。問5-4は、走行中にPB1とPB3を同時に押したら一時停止を優先します。</dd>
+<dt>問8-2〜8-5・8-8</dt><dd>RUNに入った最初のスキャンでは、押したままのボタンによる選択変更・登録・起動を受け付けません。問8-4では異常中の登録も禁止します。</dd>
+<dt>問9-2・9-3</dt><dd>問9-2では異常と同時に方向を選択しても、向きを変えません。問9-3では自動運転中に左端への到着と異常が重なると、以前の最大値を保持します。</dd>
+</dl></section>
+<section id="io"><span class="k">問9-2〜9-4　／　pp.228、230、232</span><h2>練習盤の点数と、課題で使う点数</h2>
+<p>入力16点・出力14点は練習盤全体の点数です。各課題で信号をすべて使う必要はありません。</p>
+<table aria-label="各課題の解答例で動作に関わる信号数"><thead><tr><th>課題</th><th>入力</th><th>出力</th><th>除く信号</th></tr></thead><tbody>
+<tr><th>問9-2</th><td>15点</td><td>13点</td><td>SS1、PL3</td></tr>
+<tr><th>問9-3</th><td>11点</td><td>14点</td><td>SS1、DSW</td></tr>
+<tr><th>問9-4</th><td>15点</td><td>13点</td><td>LS5、PL2</td></tr>
+</tbody></table>
+<p>問9-4は番号をまとめて読み、品種の判定にLS4・LS3だけを使います。LS5は判定から除きます。番号4は2進数で100なので、下位2ビットは00です。</p>
+<p class="minor">表はボタンを離したかの判定も含めた、本書の解答例での点数です。受検時の機器や配線には、当該期の案内と当日の指定を優先してください。</p></section>
+<section id="work"><span class="k">計画立案等作業　／　追加演習</span><h2>別の条件で、もう一度解いてみる</h2>
+<p>本編とは別に作成した練習問題です。A組は2級、B組は1級を想定しています。各組4問、目安は各60分です。問題だけ印刷する場合はA組が1〜2ページ、B組が3〜4ページです。解答と解説は5〜6ページにあります。</p>
+<div class="action"><a class="cta" href="sequence-practice.pdf">計画立案の追加8問と解答（A4・6枚）</a><a href="stop.html">停止と解除の演習を開く</a></div>
+</section>
+</main>
+<footer>本書の練習用の条件に基づく例です。実設備の安全設計には使用できません。<div class="row"><a href="sequence.html">検定の復習表</a><a href="index.html">教材一覧</a></div></footer>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+function value(id){return Number(byId(id).querySelector('[aria-pressed=true]').textContent)}
+function show(){
+ const n=value('pallet'), before=value('prev');
+ const right=n>=5?n+7:n*7, wrong1=n>5?n+7:n*7, wrong2=n>5?n+7:n<5?n*7:before;
+ byId('calc').textContent='正しい式　'+n+(n>=5?' ＋ ':' × ')+'7 ＝ '+right;
+ byId('diff').textContent='誤例1　'+wrong1+'　／　誤例2　'+wrong2;
+ byId('lesson').textContent=n===5?'誤例2だけが前回の'+before+'を表示します。番号5がどちらの条件からも外れたためです。':'三つとも同じです。次に番号5を選び、等号を含める条件を確かめてみましょう。';
+}
+for(const g of document.querySelectorAll('fieldset'))g.addEventListener('click',e=>{
+ if(e.target.tagName!=='BUTTON')return;
+ for(const b of g.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===e.target));
+ show()
+});
+show();byId('experiment').hidden=false;
+</script></body></html>
